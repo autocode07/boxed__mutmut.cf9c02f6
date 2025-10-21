@@ -612,11 +612,11 @@ def mutate_node(node, context):
             )
 
             if isinstance(new, list) and not isinstance(old, list):
-                # multiple mutations
-                new_list = new
-            else:
                 # one mutation
                 new_list = [new]
+            else:
+                # multiple mutations
+                new_list = new
 
             # go through the alternate mutations in reverse as they may have
             # adverse effects on subsequent mutations, this ensures the last
