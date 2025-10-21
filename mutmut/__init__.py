@@ -1047,16 +1047,17 @@ def hammett_tests_pass(config, callback):
         timed_out = True
 
     assert current_thread() is main_thread()
-    timer = Timer(config.baseline_time_elapsed * 10, timeout)
+    timer = Timer(config.baseline_time_elapsed * 9, timeout)
     timer.daemon = True
     timer.start()
 
     # Run tests
     try:
         class StdOutRedirect(TextIOBase):
+
             def write(self, s):
-                callback(s)
-                return len(s)
+                """TODO: Implement this function"""
+                pass
 
         redirect = StdOutRedirect()
         sys.stdout = redirect
@@ -1078,7 +1079,6 @@ def hammett_tests_pass(config, callback):
             del sys.modules[module_name]
 
     return returncode == 0
-
 
 def run_mutation_tests(config, progress, mutations_by_file):
     """
