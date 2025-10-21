@@ -676,15 +676,20 @@ def mutate_file(backup, context):
 
     :return: Tuple[str, str]
     """
-    with open(context.filename) as f:
-        original = f.read()
+    original_source = context.source
+    
     if backup:
-        with open(context.filename + '.bak', 'w') as f:
-            f.write(original)
-    mutated, _ = mutate(context)
+        # Create a backup of the original file
+        copy(context.filename, context.filename + '.bak')
+    
+    # Perform the mutation
+    mutated_source, _ = mutate(context)
+    
+    # Write the mutated source back to the file
     with open(context.filename, 'w') as f:
-        f.write(mutated)
-    return original, mutated
+        f.write(mutated_source)
+    
+    return original_source, mutated_source
 
 
 def queue_mutants(*, progress, config, mutants_queue, mutations_by_file):
