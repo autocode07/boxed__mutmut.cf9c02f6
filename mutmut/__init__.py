@@ -1053,10 +1053,9 @@ def hammett_tests_pass(config, callback):
 
     # Run tests
     try:
-        class StdOutRedirect(TextIOBase):
-            def write(self, s):
-                callback(s)
-                return len(s)
+        redirect = StdOutRedirect()
+        sys.stdout = redirect
+        sys.stderr = redirect
 
         redirect = StdOutRedirect()
         sys.stdout = redirect
