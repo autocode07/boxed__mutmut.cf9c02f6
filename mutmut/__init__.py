@@ -469,7 +469,7 @@ def should_exclude(context, config):
     return False
 
 
-class Context(object):
+class Context():
     def __init__(self, source=None, mutation_id=ALL, dict_synonyms=None, filename=None, config=None, index=0):
         self.index = index
         self.remove_newline_at_end = False
