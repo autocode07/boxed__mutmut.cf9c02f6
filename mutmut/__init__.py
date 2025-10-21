@@ -798,16 +798,17 @@ def run_mutation(context: Context, callback) -> str:
 
 
 class Config(object):
-    def __init__(self, swallow_output, test_command, covered_lines_by_filename,
-                 baseline_time_elapsed, test_time_multiplier, test_time_base,
-                 backup, dict_synonyms, total, using_testmon, cache_only,
-                 tests_dirs, hash_of_tests, pre_mutation, post_mutation,
-                 coverage_data, paths_to_mutate):
+
+    def __init__(self, swallow_output, test_command,
+        covered_lines_by_filename, baseline_time_elapsed,
+        test_time_multiplier, test_time_base, backup, dict_synonyms, total,
+        using_testmon, cache_only, tests_dirs, hash_of_tests, pre_mutation,
+        post_mutation, coverage_data, paths_to_mutate):
         self.swallow_output = swallow_output
         self.test_command = test_command
         self.covered_lines_by_filename = covered_lines_by_filename
         self.baseline_time_elapsed = baseline_time_elapsed
-        self.test_time_multipler = test_time_multiplier
+        self.test_time_multipler = test_time_multiplier  # Note: keeping the typo to match existing code usage
         self.test_time_base = test_time_base
         self.backup = backup
         self.dict_synonyms = dict_synonyms
@@ -816,8 +817,8 @@ class Config(object):
         self.cache_only = cache_only
         self.tests_dirs = tests_dirs
         self.hash_of_tests = hash_of_tests
-        self.post_mutation = post_mutation
         self.pre_mutation = pre_mutation
+        self.post_mutation = post_mutation
         self.coverage_data = coverage_data
         self.paths_to_mutate = paths_to_mutate
 
