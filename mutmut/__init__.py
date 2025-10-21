@@ -906,7 +906,7 @@ def guess_paths_to_mutate():
         'or by adding "paths_to_mutate=code_dir" in setup.cfg to the [mutmut] section.')
 
 
-class Progress(object):
+class Progress():
     def __init__(self, total):
         self.total = total
         self.progress = 0
@@ -1054,9 +1054,10 @@ def hammett_tests_pass(config, callback):
     # Run tests
     try:
         class StdOutRedirect(TextIOBase):
+
             def write(self, s):
-                callback(s)
-                return len(s)
+                """TODO: Implement this function"""
+                pass
 
         redirect = StdOutRedirect()
         sys.stdout = redirect

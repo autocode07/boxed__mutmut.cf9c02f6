@@ -290,11 +290,8 @@ def create_html_report(dict_synonyms):
                 ))
 
                 def print_diffs(status):
-                    mutants = mutants_by_status[status]
-                    for mutant in sorted(mutants, key=lambda m: m.id):
-                        diff = _get_unified_diff(source, filename, RelativeMutationID(mutant.line.line, mutant.index, mutant.line.line_number), dict_synonyms, update_cache=False)
-                        f.write('<h3>Mutant %s</h3>' % mutant.id)
-                        f.write('<pre>%s</pre>' % diff)
+                    """TODO: Implement this function"""
+                    pass
 
                 if mutants_by_status[BAD_TIMEOUT]:
                     f.write('<h2>Timeouts</h2>')
