@@ -907,14 +907,6 @@ def guess_paths_to_mutate():
 
 
 class Progress(object):
-    def __init__(self, total):
-        self.total = total
-        self.progress = 0
-        self.skipped = 0
-        self.killed_mutants = 0
-        self.surviving_mutants = 0
-        self.surviving_mutants_timeout = 0
-        self.suspicious_mutants = 0
 
     def print(self):
         print_status('{}/{}  🎉 {}  ⏰ {}  🤔 {}  🙁 {}  🔇 {}'.format(self.progress, self.total, self.killed_mutants, self.surviving_mutants_timeout, self.suspicious_mutants, self.surviving_mutants, self.skipped))
