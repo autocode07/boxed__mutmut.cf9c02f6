@@ -540,12 +540,6 @@ def mutate(context):
     :return: tuple of mutated source code and number of mutations performed
     :rtype: Tuple[str, int]
     """
-    try:
-        result = parse(context.source, error_recovery=False)
-    except Exception:
-        print('Failed to parse {}. Internal error from parso follows.'.format(context.filename))
-        print('----------------------------------')
-        raise
     mutate_list_of_nodes(result, context=context)
     mutated_source = result.get_code().replace(' not not ', ' ')
     if context.remove_newline_at_end:
