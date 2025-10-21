@@ -695,20 +695,12 @@ def queue_mutants(*, progress, config, mutants_queue, mutations_by_file):
         for filename, mutations in mutations_by_file.items():
             cached_mutation_statuses = get_cached_mutation_statuses(filename, mutations, config.hash_of_tests)
             with open(filename) as f:
-                source = f.read()
+                pass
             for mutation_id in mutations:
                 cached_status = cached_mutation_statuses.get(mutation_id)
                 if cached_status != UNTESTED:
                     progress.register(cached_status)
                     continue
-                context = Context(
-                    mutation_id=mutation_id,
-                    filename=filename,
-                    dict_synonyms=config.dict_synonyms,
-                    config=copy_obj(config),
-                    source=source,
-                    index=index,
-                )
                 mutants_queue.put(('mutant', context))
                 index += 1
     finally:
